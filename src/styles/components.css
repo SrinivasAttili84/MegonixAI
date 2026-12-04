@@ -1,0 +1,207 @@
+/* ==========================================================================
+   COMPONENTS: reusable UI pieces (buttons, logo, labels, section headers)
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: linear-gradient(90deg, var(--color-purple), #8b5cf6);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px var(--color-purple);
+}
+
+.btn--primary:hover {
+  background: var(--color-purple-hover);
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn--outline-dark {
+  background: transparent;
+  color: var(--color-purple-hover);
+  border-color: var(--color-purple-hover);
+}
+
+.btn--ghost {
+  background: #fff;
+  color: var(--color-purple-hover);
+  border-color: #c9beef;
+}
+
+.btn--sm {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+.play-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 0.6rem;
+  padding-left: 2px;
+}
+
+/* ---------- Links ---------- */
+.text-link {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-purple-hover);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.text-link--light {
+  color: #fff;
+}
+
+/* ---------- Labels & pills ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--color-purple);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--color-purple);
+}
+
+.pill {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.pill--light {
+  background: #e4dcff;
+  color: var(--color-purple-hover);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  color: #e9e4ff;
+}
+
+.kicker__line {
+  width: 40px;
+  height: 2px;
+  background: #e9e4ff;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-purple);
+}
+
+.logo__mark {
+  width: 40px;
+  height: 40px;
+}
+
+.logo__text {
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.logo__text span {
+  color: var(--color-purple);
+}
+
+.logo--sm .logo__mark {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- Section header ---------- */
+.section-header__title {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.section-header__description {
+  max-width: 380px;
+  color: var(--color-muted);
+}
+
+/* ---------- Page states (loading, errors, placeholders) ---------- */
+.page-state {
+  padding: var(--space-20) var(--container-padding);
+  text-align: center;
+}
+
+.page-state p {
+  color: var(--color-muted);
+}
+
+.page-state .btn {
+  margin-top: var(--space-4);
+}
