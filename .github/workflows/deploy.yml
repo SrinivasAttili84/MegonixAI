@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false  # let an in-flight Pages deploy finish instead of being cancelled by a newer push
 
 jobs:
   deploy:
