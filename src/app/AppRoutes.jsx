@@ -1,6 +1,12 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/index.js';
-import { HomePage, NotFoundPage, PlaceholderPage } from '@/pages/index.js';
+import {
+  HomePage,
+  NotFoundPage,
+  PlaceholderPage,
+  ServicesPage,
+  TrainingPage,
+} from '@/pages/index.js';
 import { ROUTES } from '@/constants/index.js';
 
 /**
@@ -12,8 +18,8 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path={ROUTES.SERVICES} element={<PlaceholderPage title="Services" />} />
-        <Route path={ROUTES.TRAINING} element={<PlaceholderPage title="Training" />} />
+        <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
+        <Route path={ROUTES.TRAINING} element={<TrainingPage />} />
         <Route path={ROUTES.OUR_WORK} element={<PlaceholderPage title="Our Work" />} />
         <Route path={ROUTES.ABOUT} element={<PlaceholderPage title="About Us" />} />
         <Route path={ROUTES.CAREERS} element={<PlaceholderPage title="Careers" />} />

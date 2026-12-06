@@ -1,6 +1,6 @@
 /**
  * Brand, contact and SEO settings for the whole site.
- * Change company details here only; components read from this file.
+ * Change company details here only; the footer, training page and services page read from this file.
  */
 export const SITE = Object.freeze({
   name: 'Megonix AI',
@@ -11,9 +11,9 @@ export const SITE = Object.freeze({
   copyrightHolder: 'Megonix AI',
   locale: 'en-IN',
   contact: {
-    email: 'hello@megonix.ai',
-    phone: '+91 98765 43210',
-    address: 'Hyderabad, India',
+    email: 'nandu52.kandula@gmail.com',
+    phone: '+91 90302 07180',
+    address: '#202, SaiVeda Nivas, Coco-cola factory road, ameenpur, 502033',
   },
   socials: [
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
