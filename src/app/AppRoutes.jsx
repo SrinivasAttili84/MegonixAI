@@ -6,6 +6,8 @@ import {
   PlaceholderPage,
   ServicesPage,
   TrainingPage,
+  AboutPage,
+  ContactPage,
 } from '@/pages/index.js';
 import { ROUTES } from '@/constants/index.js';
 
@@ -21,9 +23,9 @@ export default function AppRoutes() {
         <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
         <Route path={ROUTES.TRAINING} element={<TrainingPage />} />
         <Route path={ROUTES.OUR_WORK} element={<PlaceholderPage title="Our Work" />} />
-        <Route path={ROUTES.ABOUT} element={<PlaceholderPage title="About Us" />} />
+        <Route path={ROUTES.ABOUT} element={<AboutPage />} />
         <Route path={ROUTES.CAREERS} element={<PlaceholderPage title="Careers" />} />
-        <Route path={ROUTES.CONTACT} element={<PlaceholderPage title="Contact" />} />
+        <Route path={ROUTES.CONTACT} element={<ContactPage />} />
         <Route path={ROUTES.PRIVACY} element={<PlaceholderPage title="Privacy Policy" />} />
         <Route path={ROUTES.TERMS} element={<PlaceholderPage title="Terms of Service" />} />
         <Route path="*" element={<NotFoundPage />} />

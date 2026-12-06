@@ -1,0 +1,148 @@
+/* ==========================================================================
+   COMING SOON (PLACEHOLDER) PAGE STYLES
+   Uses the project's design tokens from src/styles/tokens.css.
+   ========================================================================== */
+
+.ph {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.ph-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.45), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgba(59, 107, 214, 0.25), transparent 45%),
+    linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy-2) 55%, var(--color-indigo) 100%);
+  color: #e8e9f5;
+  text-align: center;
+}
+
+.ph-inner {
+  max-width: 720px;
+}
+
+.ph-badge {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+}
+
+.ph-title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.ph-lead {
+  margin: 0 0 var(--space-3);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #cfd3ea;
+}
+
+.ph-sub {
+  margin: 0 0 var(--space-8);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #aeb4d6;
+}
+
+.ph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.ph-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.ph-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ph-btn--primary {
+  background: var(--color-purple);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ph-btn--primary:hover {
+  background: var(--color-purple-hover);
+}
+
+.ph-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+
+.ph-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Animated "work in progress" dots */
+.ph-progress {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: var(--space-12);
+}
+
+.ph-progress span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-lilac);
+  animation: ph-pulse 1.4s ease-in-out infinite;
+}
+
+.ph-progress span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ph-progress span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes ph-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 640px) {
+  .ph-hero {
+    padding: 3.5rem 0;
+    min-height: 60vh;
+  }
+}
