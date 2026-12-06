@@ -1,0 +1,193 @@
+/* ==========================================================================
+   GRADIENT THEME (navy-indigo cards, readable text, no plain white)
+   Cards use a dark navy-to-indigo gradient with lilac borders.
+   Text inside cards is forced to light colours so nothing blends in.
+   Loaded last from src/styles/index.css, so it overrides earlier styles.
+   ========================================================================== */
+
+:root {
+  --tint: linear-gradient(160deg, #f1edff 0%, #e6dcff 60%, #dfe9ff 100%);
+  --tint-page: linear-gradient(170deg, #ece8ff 0%, #e6edff 45%, #e9e2ff 75%, #e3ecff 100%);
+  --card-grad: linear-gradient(150deg, #151c44 0%, #1f1b57 55%, #2d2680 100%);
+  --card-border: rgba(167, 139, 250, 0.4);
+  --card-heading: #ffffff;
+  --card-text: #d3d7ee;
+  --card-accent: #c4b5fd;
+
+  --color-surface: var(--tint);
+  --color-bg: var(--tint-page);
+}
+
+/* ---------- Page background ---------- */
+
+.app-shell,
+main {
+  background: var(--tint-page) !important;
+  overflow-x: clip;
+}
+
+main section:not(.hero):not(.ab-section--dark):not(.tr-contact):not(.ct-contact):not([class*='-hero']) {
+  background: transparent !important;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+  background: linear-gradient(90deg, rgba(241, 237, 255, 0.95), rgba(223, 233, 255, 0.95)) !important;
+}
+
+.navbar__toggle,
+.navbar__links.is-open {
+  background: var(--tint) !important;
+}
+
+/* ---------- Cards: dark brand gradient ---------- */
+
+.service-card,
+.strength,
+.sv-card,
+.ab-card,
+.ab-panel,
+.ab-check--card,
+.ab-process__item,
+.ow-card,
+.ct-info__card,
+.ct-form-card,
+.ct-map-card,
+.tr-card,
+.tr-tracks .tr-card,
+.tr-journey__step,
+.tr-price:not(.tr-price--featured) {
+  background: var(--card-grad) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: 0 22px 44px -24px rgba(8, 10, 40, 0.7);
+}
+
+/* Text inside every card: forced light colours so they stay readable */
+.service-card :is(p, li, span, label, small, dd, dt, div, time),
+.strength :is(p, li, span, label, small, dd, dt, div, time),
+.sv-card :is(p, li, span, label, small, dd, dt, div, time),
+.ab-card :is(p, li, span, label, small, dd, dt, div, time),
+.ab-panel :is(p, li, span, label, small, dd, dt, div, time),
+.ab-check--card :is(p, li, span, label, small, dd, dt, div, time),
+.ab-process__item :is(p, li, span, label, small, dd, dt, div, time),
+.ow-card :is(p, li, span, label, small, dd, dt, div, time),
+.ct-info__card :is(p, li, span, label, small, dd, dt, div, time),
+.ct-form-card :is(p, li, span, label, small, dd, dt, div, time),
+.ct-map-card :is(p, li, span, label, small, dd, dt, div, time),
+.tr-card :is(p, li, span, label, small, dd, dt, div, time),
+.tr-tracks .tr-card :is(p, li, span, label, small, dd, dt, div, time),
+.tr-journey__step :is(p, li, span, label, small, dd, dt, div, time),
+.tr-price:not(.tr-price--featured) :is(p, li, span, label, small, dd, dt, div, time) {
+  color: var(--card-text) !important;
+}
+
+.service-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.strength :is(h1, h2, h3, h4, h5, h6, strong, b),
+.sv-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ab-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ab-panel :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ab-check--card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ab-process__item :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ow-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ct-info__card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ct-form-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.ct-map-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.tr-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.tr-tracks .tr-card :is(h1, h2, h3, h4, h5, h6, strong, b),
+.tr-journey__step :is(h1, h2, h3, h4, h5, h6, strong, b),
+.tr-price:not(.tr-price--featured) :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  color: var(--card-heading) !important;
+}
+
+.service-card a,
+.strength a,
+.sv-card a,
+.ab-card a,
+.ab-panel a,
+.ab-check--card a,
+.ab-process__item a,
+.ow-card a,
+.ct-info__card a,
+.ct-form-card a,
+.ct-map-card a,
+.tr-card a,
+.tr-journey__step a,
+.tr-price:not(.tr-price--featured) a {
+  color: var(--card-accent) !important;
+}
+
+/* Small labels and eyebrows inside cards */
+.ct-info__label,
+.ab-card__label,
+.ow-card__category,
+.tr-journey__label {
+  color: var(--card-accent) !important;
+}
+
+/* Tags on the Our Work cards: dark text on their light chips */
+.ow-card__tech li {
+  color: var(--color-indigo) !important;
+}
+
+/* Bullet ticks: lilac circles with white ticks */
+.sv-card__list li::before,
+.tr-card li::before,
+.ab-check--card li::before {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+}
+
+/* Icon chips on cards */
+.sv-card__icon {
+  background: rgba(167, 139, 250, 0.22) !important;
+  color: var(--card-accent) !important;
+}
+
+/* Contact success message is green on a light background */
+.ct-alert {
+  color: var(--color-success) !important;
+}
+
+/* ---------- Other light surfaces ---------- */
+
+.clients,
+.clients__row,
+.audience,
+.ws-tabs,
+.ws-arrow,
+.ow-tabs,
+.ct-social__list a {
+  background: var(--tint) !important;
+}
+
+/* ---------- Buttons that used white ---------- */
+
+.btn--light,
+.btn--ghost,
+.play-icon,
+.pill {
+  background: var(--tint) !important;
+  color: var(--color-navy);
+}
+
+/* ---------- Form fields ---------- */
+
+.newsletter input,
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  background: var(--tint) !important;
+  color: var(--color-ink);
+}
+
+/* ---------- Small chips on dark bands ---------- */
+
+.ab-pills li,
+.sv-pills li,
+.tr-tags li,
+.tr-contact__notes li,
+.socials a,
+.ab-step {
+  background: linear-gradient(160deg, rgba(167, 139, 250, 0.22), rgba(96, 165, 250, 0.12)) !important;
+}

@@ -33,7 +33,7 @@ const SERVICES_CONTENT = Object.freeze({
       description: 'Build and scale your online business with powerful e-commerce platforms.',
       points: ['B2C & BBB Platforms', 'Multi-Vendor Marketplaces', 'Secure Payment Integration'],
       cta: { label: 'Explore E-commerce', to: ROUTES.CONTACT },
-      image: '/images/services/ecommerce.png',
+      image: '/images/services/ecommerce.svg',
       icon: 'cart',
     },
     {
@@ -42,7 +42,7 @@ const SERVICES_CONTENT = Object.freeze({
       description: 'Get the right technology expertise to accelerate your business growth.',
       points: ['Dedicated Developers', 'Staff Augmentation', 'Technical Consulting'],
       cta: { label: 'Learn More', to: ROUTES.CONTACT },
-      image: '/images/services/consulting.png',
+      image: '/images/services/consulting.svg',
       icon: 'code',
     },
     {
@@ -51,7 +51,7 @@ const SERVICES_CONTENT = Object.freeze({
       description: 'Find and hire top tech talent with our specialized recruitment services.',
       points: ['Talent Sourcing', 'Technical Screening', 'Hiring Support'],
       cta: { label: 'Partner With Us', to: ROUTES.CONTACT },
-      image: '/images/services/recruitment.png',
+      image: '/images/services/recruitment.svg',
       icon: 'team',
     },
     {
@@ -60,7 +60,7 @@ const SERVICES_CONTENT = Object.freeze({
       description: 'Build skills and gain hands-on experience with our training programs.',
       points: ['Industry-Relevant Courses', 'Practical Projects', 'Internship Opportunities'],
       cta: { label: 'Explore Training', to: ROUTES.TRAINING },
-      image: '/images/services/training.png',
+      image: '/images/services/training.svg',
       icon: 'grad',
     },
   ],
@@ -154,7 +154,7 @@ export default function ServicesPage() {
               <article className="sv-card" key={item.id}>
                 <div
                   className="sv-card__media"
-                  style={{ backgroundImage: `url(${item.image})` }}
+                  style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${item.image.replace(/^\//, "")})` }}
                   role="img"
                   aria-label={item.title}
                 />

@@ -383,3 +383,18 @@
     padding: var(--space-8) var(--space-6);
   }
 }
+
+/* Device mockups: site screenshots fill each frame */
+.device {
+  overflow: hidden;
+}
+
+.device img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
