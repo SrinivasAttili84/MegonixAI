@@ -398,3 +398,43 @@
   object-position: top center;
   display: block;
 }
+
+
+/* Desktop */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  background: url('../assets/hero/person-laptop-hero.jpg') 88% 12% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__content {
+  max-width: 52%;
+}
+
+/* Mobile: photo band above the text */
+@media (max-width: 760px) {
+  .hero::after {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 320px;
+    background-position: 70% 10%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .hero__content {
+    max-width: none;
+    padding-top: 330px;
+  }
+}
