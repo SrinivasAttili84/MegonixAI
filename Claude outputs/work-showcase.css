@@ -1,0 +1,221 @@
+/* ==========================================================================
+   HOME "OUR WORK" SHOWCASE
+   Laptop / Mobile toggle with a featured project inside a device frame.
+   Extends the existing .work section in home.css.
+   ========================================================================== */
+
+.ws-visual {
+  height: auto;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.ws-visual .work__blob {
+  inset: 14% 4% 6% 4%;
+  z-index: 0;
+}
+
+/* ---------- Toggle ---------- */
+
+.ws-tabs {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-tab {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-indigo);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ws-tab.is-active {
+  background: var(--color-purple);
+  color: #ffffff;
+}
+
+.ws-tab:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
+}
+
+/* ---------- Device stage ---------- */
+
+.ws-device {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Laptop */
+.ws-laptop {
+  width: 100%;
+  max-width: 480px;
+}
+
+.ws-laptop__screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 8px solid #1d2350;
+  border-radius: 14px 14px 4px 4px;
+  background: #0f1330;
+  box-shadow: var(--shadow-md);
+}
+
+.ws-laptop__base {
+  height: 12px;
+  margin: 0 -6%;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #cfd3e6 0%, #9ea5c4 100%);
+  box-shadow: 0 10px 20px -12px rgba(30, 27, 75, 0.45);
+}
+
+/* Phone */
+.ws-phone {
+  width: 200px;
+}
+
+.ws-phone__screen {
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border: 8px solid #1d2350;
+  border-radius: 30px;
+  background: #0f1330;
+  box-shadow: var(--shadow-md);
+}
+
+/* Screenshot inside any frame */
+.ws-laptop__screen img,
+.ws-phone__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ws-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 140px;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-indigo) 100%);
+  color: #ffffff;
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Project controls ---------- */
+
+.ws-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ws-arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-indigo);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-arrow:hover {
+  border-color: var(--color-purple);
+  color: var(--color-purple);
+}
+
+.ws-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ws-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #c9c3ea;
+  cursor: pointer;
+}
+
+.ws-dot.is-active {
+  background: var(--color-purple);
+  transform: scale(1.25);
+}
+
+/* ---------- Text side ---------- */
+
+.ws-project {
+  margin: var(--space-4) 0 var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-purple);
+}
+
+.ws-project__category {
+  margin: 0 0 var(--space-1);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.ws-project__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.ws-project__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+@media (max-width: 1024px) {
+  .ws-visual {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ws-laptop__screen {
+    border-width: 6px;
+  }
+
+  .ws-phone {
+    width: 170px;
+  }
+}
