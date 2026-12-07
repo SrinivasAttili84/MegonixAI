@@ -48,8 +48,8 @@
   --space-20: 5rem;
 
   /* Layout */
-  --container-max: 1200px;
-  --container-padding: 1.5rem;
+  --container-max: 1400px;
+  --container-padding: clamp(1rem, 2.5vw, 2rem);
   --navbar-height: 72px;
 
   /* Typography */

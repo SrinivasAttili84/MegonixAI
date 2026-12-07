@@ -202,7 +202,7 @@ main section:not(.hero):not(.ab-section--dark):not(.tr-contact):not(.ct-contact)
    ========================================================================== */
 
 :root {
-  --section-y: 3rem; /* desktop: top and bottom padding of each content section */
+  --section-y: 2.5rem; /* desktop: top and bottom padding of each content section */
 }
 
 /* ---------- Content sections (all pages + home) ---------- */
@@ -211,10 +211,21 @@ main .section,
 main .ab-section,
 main .ct-section,
 main .tr-section,
-main .sv-offer,
-main .careers-cta-section {
+main .sv-offer {
   padding-top: var(--section-y) !important;
   padding-bottom: var(--section-y) !important;
+}
+
+/* Join Our Team band: tighter top and bottom space */
+main .careers-cta-section {
+  padding-top: var(--space-6) !important;
+  padding-bottom: var(--space-6) !important;
+}
+
+/* Our Work teaser: even top and bottom space */
+main .work {
+  padding-top: var(--space-8) !important;
+  padding-bottom: var(--space-8) !important;
 }
 
 /* Home: the first section under the hero should not add a second large gap */
@@ -245,7 +256,7 @@ main .tr-tracks {
 
 @media (max-width: 640px) {
   :root {
-    --section-y: 2.25rem;
+    --section-y: 1.75rem;
   }
 
   main .ab-cta-wrap,

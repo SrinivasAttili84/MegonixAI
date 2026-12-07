@@ -180,7 +180,7 @@ export default function ServicesPage() {
         <Container>
           <div className="sv-banner">
             <div className="sv-banner__copy">
-              <span className="sv-banner__icon" aria-hidden="true">🚀</span>
+              <span className="sv-banner__icon" aria-hidden="true">🔄</span>
               <div>
                 <h2 className="sv-banner__title">{c.banner.title}</h2>
                 <p className="sv-banner__text">{c.banner.text}</p>
