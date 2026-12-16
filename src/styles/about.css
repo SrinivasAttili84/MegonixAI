@@ -86,7 +86,9 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .ab-card:hover {
@@ -294,6 +296,31 @@
   color: #cfd3ea;
 }
 
+/* Train & Hire block inside "Who we are" (light background) */
+
+.ab-model {
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-line);
+}
+
+.ab-steps--light .ab-step {
+  background: #ffffff;
+  border: 1px solid #e4e0fb;
+}
+
+.ab-steps--light .ab-step__num {
+  color: var(--color-purple);
+}
+
+.ab-steps--light .ab-step__title {
+  color: var(--color-navy);
+}
+
+.ab-steps--light .ab-step__text {
+  color: var(--color-muted);
+}
+
 /* ---------- Process ---------- */
 
 .ab-process {
@@ -373,7 +400,9 @@
   border-radius: var(--radius-pill);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
-  transition: background var(--transition-fast), transform var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .ab-btn:hover {

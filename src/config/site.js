@@ -11,6 +11,10 @@ export const SITE = Object.freeze({
   copyrightHolder: 'Megonix AI',
   locale: 'en-IN',
   contact: {
+    // Keep false until the official phone and email are confirmed.
+    // Controls only phone and email (Contact info tiles, Training contact list, footer).
+    // The address is always shown. The code stays in place.
+    showPhoneAndEmail: false,
     email: 'nandu52.kandula@gmail.com',
     phone: '+91 90302 07180',
     address: '#202, SaiVeda Nivas, Coco-cola factory road, ameenpur, 502033',

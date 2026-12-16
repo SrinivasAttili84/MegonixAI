@@ -14,8 +14,7 @@ export const TRAINING_CONTENT = Object.freeze({
     eyebrow: 'Train & Hire',
     title: 'Build In-Demand Skills.',
     accent: 'Kickstart Your Career.',
-    lead:
-      'Industry-relevant training and real-world opportunities, because your growth is our mission.',
+    lead: 'Industry-relevant training and real-world opportunities, because your growth is our mission.',
     tags: ['3-Month Programs', 'Industry-Focused', 'Hands-on Projects'],
     primaryCta: { label: 'Explore Combo Programs', href: '#combo-programs' },
     exploreCta: { label: 'Explore Courses', href: '#explore-courses' },
@@ -92,14 +91,23 @@ export const TRAINING_CONTENT = Object.freeze({
     eyebrow: '3-Month Combo Programs',
     subtitle: 'Learn multiple technologies. Get career ready.',
     items: [
-      { id: 'ai-engineer', title: 'AI Engineer', stack: 'Python + ML + GenAI + LLM', popular: true },
+      {
+        id: 'ai-engineer',
+        title: 'AI Engineer',
+        stack: 'Python + ML + GenAI + LLM',
+        popular: true,
+      },
       { id: 'genai-dev', title: 'GenAI Developer', stack: 'Python + LLM + RAG' },
       { id: 'ai-fullstack', title: 'AI Full Stack Developer', stack: 'React + Python + FastAPI' },
       { id: 'mlops', title: 'MLOps Engineer', stack: 'Python + Docker + Kubernetes' },
       { id: 'data-ai', title: 'Data & AI Analyst', stack: 'Python + SQL + Power BI' },
       { id: 'python-backend', title: 'Python Backend Developer', stack: 'FastAPI + PostgreSQL' },
       { id: 'ai-mobile', title: 'AI Mobile Developer', stack: 'Flutter + FastAPI + GenAI' },
-      { id: 'cross-platform', title: 'Cross-Platform Developer', stack: 'Flutter + Dart + Firebase' },
+      {
+        id: 'cross-platform',
+        title: 'Cross-Platform Developer',
+        stack: 'Flutter + Dart + Firebase',
+      },
       { id: 'fullstack-combo', title: 'Full Stack Developer', stack: 'Angular + React + Python' },
       { id: 'ios-dev', title: 'iOS Developer', stack: 'Swift + SwiftUI' },
     ],
@@ -263,10 +271,7 @@ export default function TrainingPage() {
       {/* Combo programs */}
       <section className="tr-section" id={c.combos.id}>
         <Container>
-          <SectionHeading
-            eyebrow={c.combos.eyebrow}
-            subtitle={c.combos.subtitle}
-          />
+          <SectionHeading eyebrow={c.combos.eyebrow} subtitle={c.combos.subtitle} />
           <div className="tr-grid tr-grid--two">
             {c.combos.items.map((item) => (
               <article className="tr-card tr-card--combo" key={item.id}>
@@ -315,10 +320,7 @@ export default function TrainingPage() {
       {/* Get started */}
       <section className="tr-section">
         <Container>
-          <SectionHeading
-            eyebrow={c.getStarted.eyebrow}
-            subtitle={c.getStarted.subtitle}
-          />
+          <SectionHeading eyebrow={c.getStarted.eyebrow} subtitle={c.getStarted.subtitle} />
           <div className="tr-grid tr-grid--two">
             {c.getStarted.options.map((opt) => (
               <article
@@ -342,20 +344,24 @@ export default function TrainingPage() {
             <h2 className="tr-contact__title">{c.contact.title}</h2>
             <p className="tr-contact__tagline">{c.contact.tagline}</p>
             <ul className="tr-contact__list">
-              <li>
-                <span>Phone</span>
-                <a href={`tel:+${phoneDigits}`}>{SITE.contact.phone}</a>
-              </li>
-              <li>
-                <span>WhatsApp</span>
-                <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noreferrer">
-                  {SITE.contact.phone}
-                </a>
-              </li>
-              <li>
-                <span>Email</span>
-                <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>
-              </li>
+              {SITE.contact.showPhoneAndEmail && (
+                <>
+                  <li>
+                    <span>Phone</span>
+                    <a href={`tel:+${phoneDigits}`}>{SITE.contact.phone}</a>
+                  </li>
+                  <li>
+                    <span>WhatsApp</span>
+                    <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noreferrer">
+                      {SITE.contact.phone}
+                    </a>
+                  </li>
+                  <li>
+                    <span>Email</span>
+                    <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>
+                  </li>
+                </>
+              )}
               <li>
                 <span>Location</span>
                 <p>{SITE.contact.address}</p>

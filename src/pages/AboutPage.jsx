@@ -13,8 +13,7 @@ const ABOUT_CONTENT = Object.freeze({
     crumbs: [{ label: 'Home', to: ROUTES.HOME }, { label: 'About Us' }],
     title: 'About',
     accent: 'Megonix AI',
-    lead:
-      'We are a technology services company that builds digital products for businesses and prepares people to build the future of IT.',
+    lead: 'We are a technology services company that builds digital products for businesses and prepares people to build the future of IT.',
     pills: ['Software & AI Solutions', 'Talent & Training', 'Built on Trust'],
   },
 
@@ -30,58 +29,6 @@ const ABOUT_CONTENT = Object.freeze({
       'Technology consulting and dedicated engineering teams',
       'Recruitment support for technical roles',
       'Industry-aligned training programs and internships',
-    ],
-  },
-
-  mission: {
-    eyebrow: 'Purpose',
-    title: 'What guides us',
-    items: [
-      {
-        id: 'mission',
-        label: 'Our Mission',
-        text:
-          'To deliver reliable, scalable technology for our clients and to equip learners with practical skills that lead to meaningful careers.',
-      },
-      {
-        id: 'vision',
-        label: 'Our Vision',
-        text:
-          'To be a trusted technology partner that bridges the gap between business needs and skilled talent, inside and outside India.',
-      },
-      {
-        id: 'goal',
-        label: 'Our Goal',
-        text:
-          'To grow with every client and every learner we work with, measured by the products we ship, the careers we start and the trust we keep.',
-      },
-    ],
-  },
-
-  values: {
-    eyebrow: 'Our Values',
-    title: 'How we work and what we stand for',
-    items: [
-      {
-        id: 'quality',
-        title: 'Engineering Quality',
-        text: 'We write maintainable, tested code and design systems that can grow without breaking.',
-      },
-      {
-        id: 'ownership',
-        title: 'Ownership',
-        text: 'We take responsibility for outcomes, communicate early and follow through until the work is live.',
-      },
-      {
-        id: 'learning',
-        title: 'Learn by Building',
-        text: 'We believe real projects teach best. Our trainees and teams learn by shipping work that matters.',
-      },
-      {
-        id: 'integrity',
-        title: 'Integrity',
-        text: 'Clear scope, honest timelines and transparent pricing. We would rather say no than overpromise.',
-      },
     ],
   },
 
@@ -112,17 +59,6 @@ const ABOUT_CONTENT = Object.freeze({
     ],
   },
 
-  approach: {
-    eyebrow: 'How We Deliver',
-    title: 'A clear process from idea to launch',
-    steps: [
-      { id: 'discover', title: 'Discover', text: 'We understand your goals, users, constraints and success measures before we write a line of code.' },
-      { id: 'design', title: 'Design', text: 'We plan architecture, user flows and milestones, and agree on scope and timelines in writing.' },
-      { id: 'build', title: 'Build', text: 'We deliver in short iterations with regular demos, code reviews and clear progress updates.' },
-      { id: 'support', title: 'Support', text: 'We test, deploy and stay with you after launch to monitor, maintain and improve the product.' },
-    ],
-  },
-
   why: {
     eyebrow: 'Why Partner With Us',
     title: 'What you can expect',
@@ -133,22 +69,7 @@ const ABOUT_CONTENT = Object.freeze({
       'Flexible engagement: project delivery, dedicated teams or staff augmentation',
     ],
   },
-
-  cta: {
-    title: 'Let us build what comes next, together',
-    text: 'Whether you are planning a product, hiring for a technical role or starting your own career in technology, we would like to hear from you.',
-    primary: { label: 'Discuss Your Project', to: ROUTES.CONTACT },
-    secondary: { label: 'Explore Training', to: ROUTES.TRAINING },
-  },
 });
-
-function TextLink({ cta, className }) {
-  return (
-    <Link className={className} to={cta.to}>
-      {cta.label}
-    </Link>
-  );
-}
 
 function SectionHeading({ eyebrow, title, text }) {
   return (
@@ -188,7 +109,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Who we are */}
+      {/* Who we are, with the Train & Hire model */}
       <section className="ab-section">
         <Container>
           <div className="ab-split">
@@ -209,68 +130,23 @@ export default function AboutPage() {
               </ul>
             </aside>
           </div>
-        </Container>
-      </section>
 
-      {/* Mission / Vision / Goal */}
-      <section className="ab-section ab-section--alt">
-        <Container>
-          <SectionHeading eyebrow={c.mission.eyebrow} title={c.mission.title} />
-          <div className="ab-grid ab-grid--three">
-            {c.mission.items.map((item) => (
-              <article className="ab-card" key={item.id}>
-                <p className="ab-card__label">{item.label}</p>
-                <p className="ab-card__text">{item.text}</p>
-              </article>
-            ))}
+          <div className="ab-model">
+            <SectionHeading
+              eyebrow={c.model.eyebrow}
+              title={c.model.title}
+              text={c.model.description}
+            />
+            <ol className="ab-steps ab-steps--light">
+              {c.model.steps.map((step) => (
+                <li className="ab-step" key={step.id}>
+                  <span className="ab-step__num">{step.step}</span>
+                  <h3 className="ab-step__title">{step.title}</h3>
+                  <p className="ab-step__text">{step.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </Container>
-      </section>
-
-      {/* Values */}
-      <section className="ab-section">
-        <Container>
-          <SectionHeading eyebrow={c.values.eyebrow} title={c.values.title} />
-          <div className="ab-grid">
-            {c.values.items.map((item) => (
-              <article className="ab-card" key={item.id}>
-                <h3 className="ab-card__title">{item.title}</h3>
-                <p className="ab-card__text">{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Train & Hire model */}
-      <section className="ab-section ab-section--dark">
-        <Container>
-          <SectionHeading eyebrow={c.model.eyebrow} title={c.model.title} text={c.model.description} />
-          <ol className="ab-steps">
-            {c.model.steps.map((s) => (
-              <li className="ab-step" key={s.id}>
-                <span className="ab-step__num">{s.step}</span>
-                <h3 className="ab-step__title">{s.title}</h3>
-                <p className="ab-step__text">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      {/* Approach */}
-      <section className="ab-section">
-        <Container>
-          <SectionHeading eyebrow={c.approach.eyebrow} title={c.approach.title} />
-          <ol className="ab-process">
-            {c.approach.steps.map((s, i) => (
-              <li className="ab-process__item" key={s.id}>
-                <span className="ab-process__index">{i + 1}</span>
-                <h3 className="ab-card__title">{s.title}</h3>
-                <p className="ab-card__text">{s.text}</p>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 
@@ -286,22 +162,6 @@ export default function AboutPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-        </Container>
-      </section>
-
-      {/* CTA */}
-      <section className="ab-cta-wrap">
-        <Container>
-          <div className="ab-cta">
-            <div>
-              <h2 className="ab-cta__title">{c.cta.title}</h2>
-              <p className="ab-cta__text">{c.cta.text}</p>
-            </div>
-            <div className="ab-cta__actions">
-              <TextLink cta={c.cta.primary} className="ab-btn ab-btn--primary" />
-              <TextLink cta={c.cta.secondary} className="ab-btn ab-btn--ghost" />
-            </div>
           </div>
         </Container>
       </section>

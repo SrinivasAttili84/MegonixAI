@@ -15,8 +15,7 @@ const CONTACT_CONTENT = Object.freeze({
     crumbs: [{ label: 'Home', to: ROUTES.HOME }, { label: 'Contact' }],
     title: 'Contact',
     accent: 'Us',
-    lead:
-      'Tell us what you are building, hiring for or learning. Our team will get back to you as soon as possible.',
+    lead: 'Tell us what you are building, hiring for or learning. Our team will get back to you as soon as possible.',
     pills: ['Free Consultation', 'Quick Response', 'Projects, Hiring & Training'],
   },
 
@@ -65,9 +64,11 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function validate(values) {
   const errors = {};
   if (!values.name.trim()) errors.name = 'Please enter your name.';
-  if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = 'Please enter a valid email address.';
+  if (!EMAIL_PATTERN.test(values.email.trim()))
+    errors.email = 'Please enter a valid email address.';
   if (!values.interest) errors.interest = 'Please choose what you are interested in.';
-  if (values.message.trim().length < 10) errors.message = 'Please share a few more details (at least 10 characters).';
+  if (values.message.trim().length < 10)
+    errors.message = 'Please share a few more details (at least 10 characters).';
   return errors;
 }
 
@@ -164,29 +165,31 @@ export default function ContactPage() {
       </section>
 
       {/* Info cards */}
-      <section className="ct-info-wrap">
-        <Container>
-          <div className="ct-info">
-            {infoCards.map((card) => (
-              <article className="ct-info__card" key={card.id}>
-                <p className="ct-info__label">{card.label}</p>
-                {card.href ? (
-                  <a
-                    className="ct-info__value"
-                    href={card.href}
-                    target={card.external ? '_blank' : undefined}
-                    rel={card.external ? 'noreferrer' : undefined}
-                  >
-                    {card.value}
-                  </a>
-                ) : (
-                  <p className="ct-info__value">{card.value}</p>
-                )}
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {SITE.contact.showPhoneAndEmail && (
+        <section className="ct-info-wrap">
+          <Container>
+            <div className="ct-info">
+              {infoCards.map((card) => (
+                <article className="ct-info__card" key={card.id}>
+                  <p className="ct-info__label">{card.label}</p>
+                  {card.href ? (
+                    <a
+                      className="ct-info__value"
+                      href={card.href}
+                      target={card.external ? '_blank' : undefined}
+                      rel={card.external ? 'noreferrer' : undefined}
+                    >
+                      {card.value}
+                    </a>
+                  ) : (
+                    <p className="ct-info__value">{card.value}</p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Form + map */}
       <section className="ct-section">
@@ -201,19 +204,48 @@ export default function ContactPage() {
 
               {sent && (
                 <p className="ct-alert" role="status">
-                  Thank you! Your email app should now open with your enquiry. If it does not, email us
-                  directly at {SITE.contact.email}.
+                  Thank you! Your email app should now open with your enquiry.
+                  {SITE.contact.showPhoneAndEmail &&
+                    ` If it does not, email us directly at ${SITE.contact.email}.`}
                 </p>
               )}
 
               <form className="ct-form" onSubmit={handleSubmit} noValidate>
                 <div className="ct-form__row">
-                  <Field label="Full name *" name="name" value={values.name} onChange={handleChange} error={errors.name} autoComplete="name" />
-                  <Field label="Email *" name="email" type="email" value={values.email} onChange={handleChange} error={errors.email} autoComplete="email" />
+                  <Field
+                    label="Full name *"
+                    name="name"
+                    value={values.name}
+                    onChange={handleChange}
+                    error={errors.name}
+                    autoComplete="name"
+                  />
+                  <Field
+                    label="Email *"
+                    name="email"
+                    type="email"
+                    value={values.email}
+                    onChange={handleChange}
+                    error={errors.email}
+                    autoComplete="email"
+                  />
                 </div>
                 <div className="ct-form__row">
-                  <Field label="Phone" name="phone" type="tel" value={values.phone} onChange={handleChange} autoComplete="tel" />
-                  <Field label="Company" name="company" value={values.company} onChange={handleChange} autoComplete="organization" />
+                  <Field
+                    label="Phone"
+                    name="phone"
+                    type="tel"
+                    value={values.phone}
+                    onChange={handleChange}
+                    autoComplete="tel"
+                  />
+                  <Field
+                    label="Company"
+                    name="company"
+                    value={values.company}
+                    onChange={handleChange}
+                    autoComplete="organization"
+                  />
                 </div>
 
                 <label className="ct-field">
