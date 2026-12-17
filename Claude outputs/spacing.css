@@ -1,0 +1,63 @@
+/* ==========================================================================
+   SECTION SPACING
+   Tighter vertical gaps between sections, with comfortable padding kept.
+   Hero bands, banners and footer keep their own spacing.
+
+   Add to the END of src/styles/theme-gradients.css
+   (or import it last in src/styles/index.css).
+   ========================================================================== */
+
+:root {
+  --section-y: 3rem; /* desktop: top and bottom padding of each content section */
+}
+
+/* ---------- Content sections (all pages + home) ---------- */
+
+main .section,
+main .ab-section,
+main .ct-section,
+main .tr-section,
+main .sv-offer,
+main .careers-cta-section {
+  padding-top: var(--section-y) !important;
+  padding-bottom: var(--section-y) !important;
+}
+
+/* Home: the first section under the hero should not add a second large gap */
+main .hero + .section {
+  padding-top: var(--space-12) !important;
+}
+
+/* ---------- Wrappers that sit between sections ---------- */
+
+main .ab-cta-wrap,
+main .ct-closing-wrap,
+main .sv-banner-wrap,
+main .tr-banner-wrap {
+  padding-top: 0 !important;
+  padding-bottom: 2.5rem !important;
+}
+
+main .ct-social {
+  padding-top: 2rem !important;
+  padding-bottom: 2rem !important;
+}
+
+main .tr-tracks {
+  margin-top: 2rem !important;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  :root {
+    --section-y: 2.25rem;
+  }
+
+  main .ab-cta-wrap,
+  main .ct-closing-wrap,
+  main .sv-banner-wrap,
+  main .tr-banner-wrap {
+    padding-bottom: 1.75rem !important;
+  }
+}

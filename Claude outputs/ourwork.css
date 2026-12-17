@@ -1,0 +1,435 @@
+/* ==========================================================================
+   OUR WORK PAGE STYLES
+   Uses the project's design tokens from src/styles/tokens.css.
+   ========================================================================== */
+
+.ow {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ---------- Hero ---------- */
+
+.ow-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 0 5rem;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(124, 58, 237, 0.45), transparent 50%),
+    linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy-2) 55%, var(--color-indigo) 100%);
+  color: #e8e9f5;
+  clip-path: ellipse(120% 100% at 50% 0%);
+}
+
+.ow-crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: #aeb4d6;
+}
+
+.ow-crumbs a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.ow-crumbs__sep {
+  opacity: 0.6;
+}
+
+.ow-hero__title {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.ow-hero__title span {
+  color: var(--color-lilac);
+}
+
+.ow-hero__lead {
+  max-width: 600px;
+  margin: 0 0 var(--space-6);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #cfd3ea;
+}
+
+.ow-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ow-pills li {
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-medium);
+  color: #ffffff;
+}
+
+/* ---------- Toolbar + tabs ---------- */
+
+.ow-section {
+  position: relative;
+  margin-top: -3rem;
+  padding: 0 0 4rem;
+}
+
+.ow-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: 2.25rem;
+}
+
+.ow-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.ow-heading__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-navy);
+}
+
+.ow-tabs {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-lilac-soft);
+  border: 1px solid var(--color-line);
+}
+
+.ow-tab {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-indigo);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ow-tab:hover {
+  color: var(--color-purple);
+}
+
+.ow-tab.is-active {
+  background: var(--color-purple);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ow-tab:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
+}
+
+/* ---------- Project grid ---------- */
+
+.ow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.ow-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.ow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.ow-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(160deg, #f3efff 0%, #e7e1ff 100%);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ow-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.ow-card__category {
+  margin: 0 0 var(--space-1);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.ow-card__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.ow-card__text {
+  margin: 0 0 var(--space-4);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.ow-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.ow-card__tech li {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-lilac-soft);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-indigo);
+}
+
+.ow-card__link {
+  margin-top: auto;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-purple);
+  text-decoration: none;
+}
+
+.ow-card__link::after {
+  content: ' →';
+}
+
+.ow-card__link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Laptop frame ---------- */
+
+.ow-frame {
+  position: relative;
+  width: 100%;
+}
+
+.ow-frame__screen {
+  overflow: hidden;
+  background: #0f172a;
+  border: 10px solid #1e1b3a;
+  box-shadow: var(--shadow-md);
+}
+
+.ow-frame__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ow-frame--laptop .ow-frame__screen {
+  border-radius: 14px 14px 4px 4px;
+  aspect-ratio: 16 / 10;
+}
+
+.ow-frame--laptop .ow-frame__screen img {
+  height: 100%;
+}
+
+.ow-frame__base {
+  position: relative;
+  height: 14px;
+  margin: 0 -8%;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #cfd3e6 0%, #9ea5c4 100%);
+  box-shadow: 0 10px 20px -12px rgba(30, 27, 75, 0.45);
+}
+
+.ow-frame__base::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18%;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 8px 8px;
+  background: #8088ab;
+}
+
+/* ---------- Mobile frame ---------- */
+
+.ow-card--mobile .ow-card__media {
+  min-height: 360px;
+}
+
+.ow-frame--mobile {
+  width: 210px;
+  margin: 0 auto;
+}
+
+.ow-frame--mobile .ow-frame__screen {
+  aspect-ratio: 9 / 19.5;
+  border: 9px solid #1e1b3a;
+  border-radius: 34px;
+  background: #0f172a;
+  position: relative;
+}
+
+.ow-frame--mobile .ow-frame__screen::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 2;
+  width: 40%;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #1e1b3a;
+}
+
+.ow-frame--mobile .ow-frame__screen img {
+  height: 100%;
+}
+
+/* ---------- Fallback (missing image) ---------- */
+
+.ow-frame__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 160px;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-indigo) 100%);
+  color: #ffffff;
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- CTA ---------- */
+
+.ow-cta-wrap {
+  padding-bottom: 4rem;
+}
+
+.ow-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 2.25rem 2.5rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-indigo) 60%, #3b6bd6 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.ow-cta__title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+}
+
+.ow-cta__text {
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.6;
+  color: #cfd6f5;
+}
+
+.ow-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.ow-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.ow-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ow-btn--primary {
+  background: var(--color-purple);
+  color: #ffffff;
+}
+
+.ow-btn--primary:hover {
+  background: var(--color-purple-hover);
+}
+
+.ow-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+
+.ow-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .ow-hero {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .ow-cta {
+    padding: 1.6rem;
+  }
+
+  .ow-card__media {
+    padding: 1.25rem;
+  }
+}

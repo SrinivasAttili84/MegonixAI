@@ -1,0 +1,429 @@
+/* ==========================================================================
+   CONTACT PAGE STYLES
+   Uses the project's design tokens from src/styles/tokens.css.
+   ========================================================================== */
+
+.ct {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ---------- Hero ---------- */
+
+.ct-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 0 5rem;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.45), transparent 50%),
+    linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy-2) 55%, var(--color-indigo) 100%);
+  color: #e8e9f5;
+  clip-path: ellipse(120% 100% at 50% 0%);
+}
+
+.ct-crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: #aeb4d6;
+}
+
+.ct-crumbs a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.ct-crumbs__sep {
+  opacity: 0.6;
+}
+
+.ct-hero__title {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.ct-hero__title span {
+  color: var(--color-lilac);
+}
+
+.ct-hero__lead {
+  max-width: 560px;
+  margin: 0 0 var(--space-6);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #cfd3ea;
+}
+
+.ct-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-pills li {
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-medium);
+  color: #ffffff;
+}
+
+/* ---------- Info cards ---------- */
+
+.ct-info-wrap {
+  position: relative;
+  margin-top: -3.5rem;
+  z-index: 1;
+}
+
+.ct-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.ct-info__card {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-purple);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base);
+}
+
+.ct-info__card:hover {
+  transform: translateY(-3px);
+}
+
+.ct-info__label {
+  margin: 0 0 var(--space-2);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.ct-info__value {
+  display: block;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+a.ct-info__value:hover {
+  color: var(--color-purple);
+}
+
+/* ---------- Shared ---------- */
+
+.ct-section {
+  padding: var(--space-16) 0;
+}
+
+.ct-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.ct-heading {
+  margin-bottom: 1.75rem;
+}
+
+.ct-heading--left {
+  margin-bottom: 1rem;
+}
+
+.ct-heading__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-navy);
+}
+
+.ct-heading__text {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Form + map ---------- */
+
+.ct-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.ct-form-card,
+.ct-map-card {
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.ct-alert {
+  margin: 0 0 var(--space-4);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: #ecfdf3;
+  border: 1px solid #b7ebcb;
+  color: var(--color-success);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.ct-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ct-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ct-field__label {
+  font-size: 0.88rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: #fbfbff;
+  font: inherit;
+  color: var(--color-ink);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ct-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+.ct-field .is-error {
+  border-color: var(--color-danger);
+}
+
+.ct-field__error {
+  font-size: 0.82rem;
+  color: var(--color-danger);
+}
+
+.ct-map {
+  overflow: hidden;
+  height: 320px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+}
+
+.ct-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ct-address {
+  margin: var(--space-4) 0 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.ct-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ct-btn--primary {
+  background: var(--color-purple);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ct-btn--primary:hover {
+  background: var(--color-purple-hover);
+}
+
+.ct-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+
+.ct-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Social ---------- */
+
+.ct-social {
+  padding: 3rem 0;
+  background: #f6f5ff;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ct-social__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.ct-social__title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.ct-social__text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.ct-social__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-social__list a {
+  display: inline-flex;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ct-social__list a:hover {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+  color: #ffffff;
+}
+
+/* ---------- Closing ---------- */
+
+.ct-closing-wrap {
+  padding: 4rem 0;
+}
+
+.ct-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 2.25rem 2.5rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-indigo) 60%, #3b6bd6 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.ct-closing__title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+}
+
+.ct-closing__text {
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.6;
+  color: #cfd6f5;
+}
+
+.ct-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .ct-hero {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .ct-section {
+    padding: var(--space-12) 0;
+  }
+
+  .ct-form-card,
+  .ct-map-card {
+    padding: 1.4rem;
+  }
+
+  .ct-closing {
+    padding: 1.6rem;
+  }
+}

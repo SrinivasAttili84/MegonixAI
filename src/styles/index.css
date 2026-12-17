@@ -7,6 +7,7 @@
 @import './components.css';
 @import './layout.css';
 @import './home.css';
+@import './theme-gradients.css';
 
 /* Responsive navbar: the collapsible menu is needed from 1024px down. */
 @media (max-width: 1024px) {
